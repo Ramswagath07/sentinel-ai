@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Sora', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --color-void: #08090b;
+  --color-panel: #0e1116;
+  --color-panel-raised: #131720;
+  --color-line: #1e242f;
+  --color-line-bright: #2a3240;
+
+  --color-ink: #e8ecf1;
+  --color-ink-dim: #8b95a5;
+  --color-ink-faint: #4d5666;
+
+  --color-amber: #ffb020;
+  --color-amber-dim: #7a5416;
+  --color-cyan: #4fd1c5;
+  --color-cyan-dim: #1b4a46;
+  --color-red: #ff5c5c;
+  --color-red-dim: #5c1f1f;
+  --color-green: #3ddc84;
+  --color-green-dim: #17492c;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-display);
+  background-color: var(--color-void);
+  color: var(--color-ink);
+  background-image:
+    linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+::selection {
+  background: var(--color-amber);
+  color: var(--color-void);
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--color-void); }
+::-webkit-scrollbar-thumb { background: var(--color-line-bright); border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-ink-faint); }
+
+.mono { font-family: var(--font-mono); }
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.pulse-dot { animation: pulse-dot 2s ease-in-out infinite; }
+
+@keyframes scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+/* Leaflet dark theme overrides */
+.leaflet-container {
+  background: var(--color-panel) !important;
+  font-family: var(--font-mono);
+}
+.leaflet-popup-content-wrapper {
+  background: var(--color-panel-raised);
+  color: var(--color-ink);
+  border: 1px solid var(--color-line-bright);
+  border-radius: 4px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+}
+.leaflet-popup-tip { background: var(--color-panel-raised); }
+.leaflet-popup-content { font-family: var(--font-mono); font-size: 12px; margin: 10px 12px; }
+.leaflet-control-attribution {
+  background: rgba(8,9,11,0.75) !important;
+  color: var(--color-ink-faint) !important;
+  font-size: 10px !important;
+}
+.leaflet-control-attribution a { color: var(--color-ink-dim) !important; }
+.leaflet-control-zoom a {
+  background: var(--color-panel-raised) !important;
+  color: var(--color-ink) !important;
+  border-color: var(--color-line-bright) !important;
+}
